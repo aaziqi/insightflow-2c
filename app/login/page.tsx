@@ -14,7 +14,6 @@ export default function LoginPage() {
   const [visible, setVisible] = React.useState(false);
   const [loading, setLoading] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
-  const showTestAccounts = process.env.NODE_ENV === "development";
   const testAccounts = React.useMemo(
     () => [
       { label: "测试账号 1", email: "test1@insightflow.local", password: "Test@123456" },
@@ -236,29 +235,27 @@ export default function LoginPage() {
               </button>
             </form>
 
-            {showTestAccounts ? (
-              <div className="mt-6 rounded-xl border border-white/10 bg-white/5 p-4">
-                <div className="text-xs font-semibold text-slate-200">测试账号（开发环境）</div>
-                <div className="mt-3 grid grid-cols-1 gap-2">
-                  {testAccounts.map((a) => (
-                    <button
-                      key={a.email}
-                      type="button"
-                      className="flex items-center justify-between gap-3 rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-left text-sm text-slate-200 hover:bg-white/10"
-                      onClick={async () => {
-                        setEmail(a.email);
-                        setPassword(a.password);
-                        await handleLogin({ email: a.email, password: a.password });
-                      }}
-                      disabled={loading}
-                    >
-                      <span className="font-medium">{a.label}</span>
-                      <span className="text-xs text-slate-400">{a.email}</span>
-                    </button>
-                  ))}
-                </div>
+            <div className="mt-6 rounded-xl border border-white/10 bg-white/5 p-4">
+              <div className="text-xs font-semibold text-slate-200">测试账号</div>
+              <div className="mt-3 grid grid-cols-1 gap-2">
+                {testAccounts.map((a) => (
+                  <button
+                    key={a.email}
+                    type="button"
+                    className="flex items-center justify-between gap-3 rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-left text-sm text-slate-200 hover:bg-white/10"
+                    onClick={async () => {
+                      setEmail(a.email);
+                      setPassword(a.password);
+                      await handleLogin({ email: a.email, password: a.password });
+                    }}
+                    disabled={loading}
+                  >
+                    <span className="font-medium">{a.label}</span>
+                    <span className="text-xs text-slate-400">{a.email}</span>
+                  </button>
+                ))}
               </div>
-            ) : null}
+            </div>
 
             <p className="mt-8 text-center text-sm text-slate-500">
               Don&apos;t have an account?{" "}

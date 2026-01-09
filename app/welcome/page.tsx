@@ -16,7 +16,12 @@ export default async function WelcomePage() {
         <header className="relative z-50 w-full px-6 py-4 md:px-12 flex items-center justify-between border-b border-white/5 backdrop-blur-sm">
           <div className="flex items-center gap-3">
             <div className="size-8 text-primary flex items-center justify-center bg-white/5 rounded-lg border border-white/10 shadow-inner">
-              <span className="material-symbols-outlined text-2xl">grid_view</span>
+              <span
+                className="material-symbols-outlined block text-[22px] leading-none"
+                style={{ fontVariationSettings: '"FILL" 0, "wght" 500, "GRAD" 0, "opsz" 24' }}
+              >
+                grid_view
+              </span>
             </div>
             <h2 className="text-white text-lg font-bold tracking-tight">InsightFlow</h2>
           </div>

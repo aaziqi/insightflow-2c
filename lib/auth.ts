@@ -6,7 +6,6 @@ import { prisma } from "@/lib/prisma";
 const SESSION_COOKIE_NAME = "if_session";
 
 export async function ensureSeedUsers() {
-  if (process.env.NODE_ENV === "production") return;
   const count = await prisma.user.count();
   if (count > 0) return;
 
@@ -72,4 +71,3 @@ export async function getCurrentUser() {
 export function jsonError(message: string, status = 400) {
   return NextResponse.json({ ok: false, message }, { status });
 }
-
