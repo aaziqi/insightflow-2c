@@ -4,7 +4,10 @@ import { clearSession } from "@/lib/auth";
 export const runtime = "nodejs";
 
 export async function POST() {
-  await clearSession();
-  return NextResponse.json({ ok: true });
+  try {
+    await clearSession();
+    return NextResponse.json({ ok: true });
+  } catch {
+    return NextResponse.json({ ok: true });
+  }
 }
-

@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import bcrypt from "bcryptjs";
 import { prisma } from "@/lib/prisma";
-import { jsonError } from "@/lib/auth";
+import { ensureAuthDb, jsonError } from "@/lib/auth";
 
 export const runtime = "nodejs";
 
@@ -10,26 +10,31 @@ function randomCode() {
 }
 
 export async function POST(req: Request) {
-  const body = (await req.json().catch(() => null)) as { phone?: string } | null;
-  const phone = body?.phone?.trim();
+  try {
+    await ensureAuthDb();
 
-  if (!phone) return jsonError("请输入手机号");
+    const body = (await req.json().catch(() => null)) as { phone?: string } | null;
+    const phone = body?.phone?.trim();
 
-  const code = randomCode();
-  const codeHash = await bcrypt.hash(code, 10);
-  const expiresAt = new Date(Date.now() + 1000 * 60 * 5);
+    if (!phone) return jsonError("请输入手机号");
 
-  await prisma.smsCode.create({
-    data: { phone, codeHash, expiresAt },
-  });
+    const code = randomCode();
+    const codeHash = await bcrypt.hash(code, 10);
+    const expiresAt = new Date(Date.now() + 1000 * 60 * 5);
 
-  const payload: { ok: true; expiresInSec: number; code?: string } = {
-    ok: true,
-    expiresInSec: 300,
-  };
+    await prisma.smsCode.create({
+      data: { phone, codeHash, expiresAt },
+    });
 
-  if (process.env.NODE_ENV !== "production") payload.code = code;
+    const payload: { ok: true; expiresInSec: number; code?: string } = {
+      ok: true,
+      expiresInSec: 300,
+    };
 
-  return NextResponse.json(payload);
+    if (process.env.NODE_ENV !== "production") payload.code = code;
+
+    return NextResponse.json(payload);
+  } catch {
+    return jsonError("服务端认证异常：数据库未就绪", 500);
+  }
 }
-
